@@ -1,0 +1,35 @@
+name: App quality checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - "scripts/check-apps.mjs"
+      - ".github/workflows/app-quality.yml"
+  pull_request:
+    paths:
+      - "apps/**"
+      - "scripts/check-apps.mjs"
+      - ".github/workflows/app-quality.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: app-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate app pages, JavaScript syntax, and local links
+        run: node scripts/check-apps.mjs
