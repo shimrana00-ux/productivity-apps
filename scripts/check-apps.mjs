@@ -65,7 +65,7 @@ for (const relative of pages) {
   console.log("Checked", relative);
 }
 if (failures) {
-  console.error(\`App quality checks failed: \${failures}\`);
+  console.error("App quality checks failed: " + failures);
   process.exit(1);
 }
 console.log("All app quality checks passed.");
