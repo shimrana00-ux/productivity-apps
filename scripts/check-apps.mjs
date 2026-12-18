@@ -33,7 +33,7 @@ for (const relative of pages) {
   }
   for (const match of html.matchAll(/\bhref=["']([^"'#]+)["']/gi)) {
     const href = match[1];
-    if (/^(https?:|mailto:|tel:|data:|javascript:)/i.test(href)) continue;
+    if (href.includes("${") || /^(https?:|mailto:|tel:|data:|javascript:)/i.test(href)) continue;
     let target = path.resolve(path.dirname(file), decodeURIComponent(href.split(/[?#]/)[0]));
     if (href.endsWith("/") || fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, "index.html");
     if (!fs.existsSync(target)) {
