@@ -9,6 +9,12 @@ const pages = [
   "apps/openledger/index.html",
   "apps/pulsecheck/index.html",
 ];
+const requiredIds = {
+  "apps/index.html": ["applytrack", "openledger", "pulsecheck"],
+  "apps/applytrack/index.html": ["form", "company", "role", "status", "rows", "export"],
+  "apps/openledger/index.html": ["form", "amount", "type", "date", "month", "list", "export", "importBtn"],
+  "apps/pulsecheck/index.html": ["form", "name", "url", "checkAll", "list", "export"],
+};
 let failures = 0;
 for (const relative of pages) {
   const file = path.join(root, relative);
@@ -18,6 +24,13 @@ for (const relative of pages) {
     continue;
   }
   const html = fs.readFileSync(file, "utf8");
+  for (const id of requiredIds[relative] || []) {
+    const escaped = id.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  const html = fs.readFileSync(file, "utf8");");
+    if (!new RegExp('\\\\bid=["\\\\']' + escaped + '["\\\\']').test(html)) {
+      console.error("Missing required app control:", relative, id);
+      failures++;
+    }
+  }
   const styles = (html.match(/<style\b/gi) || []).length;
   const styleEnds = (html.match(/<\/style>/gi) || []).length;
   if (styles !== styleEnds) {
