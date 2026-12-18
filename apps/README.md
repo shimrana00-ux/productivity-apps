@@ -2,6 +2,8 @@
 
 Built by Shimran Alam as independent, browser-based projects.
 
+**[Browse the app directory](./index.html)**
+
 ## Projects
 
 - [ApplyTrack](./applytrack/) — job application tracker with search, status filters, follow-up dates, CSV export, and local persistence.
@@ -10,7 +12,7 @@ Built by Shimran Alam as independent, browser-based projects.
 
 ## Run
 
-Open each `index.html` file in a modern browser or serve this directory with any static web server. No build step or paid service is required.
+Open `index.html` in a modern browser to browse the collection, then open an app. Alternatively, open each app's own `index.html` file or serve this directory with any static web server. No build step or paid service is required.
 
 ## Data and privacy
 
