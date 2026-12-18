@@ -1,0 +1,26 @@
+name: Validate apps
+
+on:
+  pull_request:
+    paths:
+      - "apps/**"
+      - "scripts/validate_apps.py"
+      - ".github/workflows/validate-apps.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - "scripts/validate_apps.py"
+      - ".github/workflows/validate-apps.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate app pages and local links
+        run: python3 scripts/validate_apps.py
