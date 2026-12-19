@@ -1,8 +1,6 @@
 # Productivity Apps
 
-A collection of focused, free-to-use browser tools built to reduce everyday busywork.
-
-**Live app directory:** GitHub Pages deployment is being prepared. Once Pages is enabled for this repository, the site will be published from the `apps/` directory.
+A collection of focused, free-to-use browser tools by Shimran Alam, built to reduce everyday busywork.
 
 ## Apps
 
@@ -32,4 +30,4 @@ Issues and pull requests are welcome. Please include clear reproduction steps fo
 
 ## License
 
-MIT. See [LICENSE](LICENSE) if present.
+MIT. See [LICENSE](LICENSE).
