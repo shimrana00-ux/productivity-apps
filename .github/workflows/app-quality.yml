@@ -6,11 +6,13 @@ on:
     paths:
       - "apps/**"
       - "scripts/check-apps.mjs"
+      - "scripts/validate_apps.py"
       - ".github/workflows/app-quality.yml"
   pull_request:
     paths:
       - "apps/**"
       - "scripts/check-apps.mjs"
+      - "scripts/validate_apps.py"
       - ".github/workflows/app-quality.yml"
   workflow_dispatch:
 
@@ -33,3 +35,5 @@ jobs:
           node-version: 22
       - name: Validate app pages, JavaScript syntax, and local links
         run: node scripts/check-apps.mjs
+      - name: Validate HTML documents and local references
+        run: python3 scripts/validate_apps.py
